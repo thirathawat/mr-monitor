@@ -76,3 +76,26 @@ jobs:
         run: npm run build
       - name: Test
         run: npm run test:e2e
+
+  container:
+    name: Container
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build image
+        run: docker build --tag mr-monitor .
+      - name: Test with the Go version that ships
+        run: docker run --rm "$(docker build --quiet --target server .)" go test ./...
+      - name: Start it and open the page
+        run: |
+          docker run --detach --name app --env GITLAB_TOKEN=made-up --env GITLAB_URL=http://127.0.0.1:9 --publish 127.0.0.1:8080:8080 mr-monitor
+          trap 'docker logs app' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/healthz
+          curl --fail --silent --show-error http://127.0.0.1:8080/ | grep --fixed-strings '<div id="root"></div>'
+          # The image has no list of time zones, so the app must bring its own. It gets
+          # as far as asking a GitLab that is not there.
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' 'http://127.0.0.1:8080/api/flow?days=7&timeZone=Europe/Berlin')
+          test "$status" = 502

@@ -1,0 +1,45 @@
+name: Bug report
+description: Something in the app does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Leave out your token, and the names and addresses of merge requests that are not public. Do not report a security vulnerability here; [report it privately](https://github.com/thirathawat/mr-monitor/security/advisories/new).
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: For a wrong step, say what GitLab shows on the merge request.
+    validations:
+      required: true
+  - type: input
+    id: gitlab
+    attributes:
+      label: GitLab version and edition
+      description: You find it under Help in GitLab. For GitLab.com, write that.
+      placeholder: 18.4 Community Edition
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Commit of MR Monitor, system and browser
+      placeholder: 1a2b3c4, macOS, Firefox
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Output of the server
+      description: Remove the names of projects that are not public.
