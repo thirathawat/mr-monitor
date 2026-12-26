@@ -1,0 +1,36 @@
+{
+  "current": {
+    "count": 3,
+    "medianSeconds": 90000,
+    "p75Seconds": 180000
+  },
+  "previous": {
+    "count": 0,
+    "medianSeconds": null,
+    "p75Seconds": null
+  },
+  "days": [
+    { "date": "2026-03-01", "count": 0 },
+    { "date": "2026-03-02", "count": 3 }
+  ],
+  "slowest": [
+    {
+      "id": "42",
+      "reference": "shop/api!7",
+      "title": "Add export",
+      "url": "https://git.example.com/shop/api/-/merge_requests/7",
+      "createdAt": "2026-02-28T09:00:00Z",
+      "timeToMergeSeconds": 180000
+    }
+  ],
+  "aging": [
+    {
+      "id": "43",
+      "reference": "shop/web!8",
+      "title": "Try maps",
+      "url": "https://git.example.com/shop/web/-/merge_requests/8",
+      "createdAt": "2026-02-01T09:00:00Z",
+      "timeToMergeSeconds": null
+    }
+  ]
+}

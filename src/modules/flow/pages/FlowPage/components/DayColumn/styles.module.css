@@ -1,0 +1,23 @@
+.column {
+  display: flex;
+  flex: 1;
+  align-items: end;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: min(1px, 8%);
+}
+.column:hover {
+  background: var(--color-hover);
+}
+.bar {
+  width: 100%;
+  max-width: 24px;
+  border-radius: 4px 4px 0 0;
+  background: var(--color-accent);
+}
+@media (forced-colors: active) {
+  .bar {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

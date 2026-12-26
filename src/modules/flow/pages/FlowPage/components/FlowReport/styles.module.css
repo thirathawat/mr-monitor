@@ -1,0 +1,7 @@
+.report {
+  display: grid;
+  gap: var(--space-6);
+}
+.report[aria-busy='true'] {
+  opacity: 0.55;
+}

@@ -328,6 +328,7 @@ func TestQuestionsAskForWhatIsRead(t *testing.T) {
 		{fields: noteFields, node: reflect.TypeFor[noteNode]()},
 		{fields: changeFields, node: reflect.TypeFor[changeNode]()},
 		{fields: changeFields, node: reflect.TypeFor[commitNode]()},
+		{fields: authoredFields, node: reflect.TypeFor[authoredNode]()},
 	}
 	for _, test := range tests {
 		for i := range test.node.NumField() {

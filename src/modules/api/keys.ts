@@ -2,4 +2,5 @@
 export const QueryKey = {
   Queue: 'queue',
   Deliveries: 'deliveries',
+  Flow: 'flow',
 } as const;

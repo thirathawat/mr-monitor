@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/thirathawat/mr-monitor/internal/delivery"
+	"github.com/thirathawat/mr-monitor/internal/flow"
 	"github.com/thirathawat/mr-monitor/internal/gitlab"
 	"github.com/thirathawat/mr-monitor/internal/review"
 	"github.com/thirathawat/mr-monitor/internal/server"
@@ -67,6 +68,7 @@ func newHandler(config config, marks review.MarkStore) http.Handler {
 	return server.New(server.Config{
 		Desk:       review.NewDesk(client, marks),
 		Deliveries: delivery.NewReporter(client, config.watchedBranches),
+		Flow:       flow.NewReporter(client),
 		WebDir:     config.webDir,
 	})
 }

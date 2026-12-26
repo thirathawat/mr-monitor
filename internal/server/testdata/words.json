@@ -32,5 +32,10 @@
     "OUTDATED",
     "MISSING",
     "UNKNOWN"
+  ],
+  "periods": [
+    7,
+    30,
+    90
   ]
 }

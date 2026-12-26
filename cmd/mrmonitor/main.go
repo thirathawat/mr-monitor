@@ -9,6 +9,8 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	// The browser names a time zone, and not every computer has the list of them.
+	_ "time/tzdata"
 )
 
 func main() {

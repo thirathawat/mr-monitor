@@ -24,6 +24,7 @@ var (
 type Config struct {
 	Desk       desk
 	Deliveries deliveryReporter
+	Flow       flowReporter
 	// WebDir is the folder of the built client.
 	WebDir string
 }
@@ -43,6 +44,7 @@ func New(config Config) http.Handler {
 	addQueueRoutes(mux, config.Desk)
 	addMarkRoutes(mux, config.Desk)
 	addDeliveryRoute(mux, config.Deliveries)
+	addFlowRoute(mux, config.Flow)
 
 	protection := http.NewCrossOriginProtection()
 	protection.SetDenyHandler(handlerFunc(func(http.ResponseWriter, *http.Request) error { return errCrossSite }))

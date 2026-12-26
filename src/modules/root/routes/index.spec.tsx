@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -7,6 +8,9 @@ describe('routes', async () => {
 
   vi.doMock('modules/queue/pages/QueuePage', () => ({
     default: QueuePageSpy,
+  }));
+  vi.doMock('modules/flow/pages/FlowPage', () => ({
+    default: () => <h1>Flow page</h1>,
   }));
   const { default: routes } = await import('.');
 
@@ -28,6 +32,14 @@ describe('routes', async () => {
     expect(
       screen.getByRole('link', { name: 'Queue' }).getAttribute('aria-current'),
     ).toBe('page');
+  });
+
+  it('should open the flow from the navigation', async () => {
+    open('/');
+
+    await userEvent.click(screen.getByRole('link', { name: 'Flow' }));
+
+    expect(screen.getByRole('heading').textContent).toBe('Flow page');
   });
 
   it('should lead back from an address without a page', () => {

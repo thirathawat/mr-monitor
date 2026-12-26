@@ -124,3 +124,37 @@ export const DELIVERIES_SCHEMA = v.object({
     v.object({ id: v.string(), branches: v.array(BRANCH_SCHEMA) }),
   ),
 });
+
+const SECONDS_SCHEMA = v.nullable(v.number());
+
+const SUMMARY_SCHEMA = v.object({
+  count: v.number(),
+  /** Without merges, there is no usual time. */
+  medianSeconds: SECONDS_SCHEMA,
+  /** Three quarters of the merges took no longer. */
+  p75Seconds: SECONDS_SCHEMA,
+});
+
+const FLOW_MERGE_REQUEST_SCHEMA = v.object({
+  id: v.string(),
+  reference: v.string(),
+  title: v.string(),
+  url: LINK_SCHEMA,
+  createdAt: DATE_SCHEMA,
+  timeToMergeSeconds: SECONDS_SCHEMA,
+});
+
+export const FLOW_SCHEMA = v.object({
+  current: SUMMARY_SCHEMA,
+  /** The same number of days before. */
+  previous: SUMMARY_SCHEMA,
+  days: v.array(
+    v.object({ date: v.pipe(v.string(), v.isoDate()), count: v.number() }),
+  ),
+  slowest: v.array(FLOW_MERGE_REQUEST_SCHEMA),
+  /** Open for longer than most merges took. */
+  aging: v.array(FLOW_MERGE_REQUEST_SCHEMA),
+});
+
+/** The numbers of days that a report about the flow can be about. */
+export const PERIODS = [7, 30, 90] as const;

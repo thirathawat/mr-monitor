@@ -1,4 +1,5 @@
 import type { RouteObject } from 'react-router';
+import FlowPage from 'modules/flow/pages/FlowPage';
 import QueuePage from 'modules/queue/pages/QueuePage';
 import Shell from 'modules/root/components/Shell';
 import ErrorPage from 'modules/root/pages/ErrorPage';
@@ -13,6 +14,7 @@ const routes: RouteObject[] = [
         errorElement: <ErrorPage />,
         children: [
           { path: SitePath.Queue, element: <QueuePage /> },
+          { path: SitePath.Flow, element: <FlowPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
       },

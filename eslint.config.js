@@ -51,7 +51,7 @@ export default defineConfig(
       message: 'Shared code must not import the app or a module.',
     }),
   },
-  ...['api', 'queue'].map(forbidOtherModules),
+  ...['api', 'flow', 'queue'].map(forbidOtherModules),
   {
     files: ['src/modules/root/**/*.{ts,tsx}'],
     rules: forbidImports(APP),

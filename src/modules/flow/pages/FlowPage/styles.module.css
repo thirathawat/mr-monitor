@@ -1,0 +1,22 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+.period {
+  flex: 0 1 12rem;
+}
+.explanation {
+  max-width: 44rem;
+  color: var(--color-muted);
+}
+/* Stays in the page while empty, so that screen readers notice a new text. */
+.status:empty {
+  position: absolute;
+}

@@ -1,0 +1,36 @@
+.panel {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+.reading {
+  color: var(--color-muted);
+}
+.chart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+.scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-block: -0.75em;
+  text-align: end;
+}
+.plot {
+  display: flex;
+  height: 9rem;
+  border-block: 1px solid var(--color-line);
+}
+.ends {
+  display: flex;
+  grid-column: 2;
+  justify-content: space-between;
+}

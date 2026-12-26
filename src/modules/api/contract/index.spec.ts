@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   BranchState,
   MergeRequestState,
+  PERIODS,
   RefusalCode,
   Role,
   Step,
@@ -16,10 +17,11 @@ describe('refusal codes', () => {
   });
 });
 
-describe('words of a merge request', () => {
+describe('words and periods', () => {
   it('should be those of the server', () => {
     expect({
       branchStates: Object.values(BranchState),
+      periods: PERIODS,
       roles: Object.values(Role),
       states: Object.values(MergeRequestState),
       steps: Object.values(Step),

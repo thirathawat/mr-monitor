@@ -201,11 +201,17 @@ func constantsOf(t *testing.T, path, typeName string) []any {
 }
 
 func TestWordsMatchTheSharedLists(t *testing.T) {
+	// JSON knows only floats.
+	var offered []any
+	for _, days := range periods {
+		offered = append(offered, float64(days))
+	}
 	got := map[string]any{
 		"roles":        constantsOf(t, "../review/step.go", "Role"),
 		"states":       constantsOf(t, "../review/merge_request.go", "State"),
 		"steps":        constantsOf(t, "../review/step.go", "Step"),
 		"branchStates": constantsOf(t, "../delivery/report.go", "State"),
+		"periods":      offered,
 	}
 	if want := readSample(t, "words.json"); !reflect.DeepEqual(any(got), want) {
 		t.Errorf("words = %v, want %v", got, want)

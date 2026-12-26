@@ -1,6 +1,7 @@
 import type { InferOutput } from 'valibot';
 import type {
   BRANCH_SCHEMA,
+  FLOW_SCHEMA,
   ITEM_SCHEMA,
   LocalProblemCode,
   MarkKind,
@@ -23,3 +24,9 @@ export type Queue = InferOutput<typeof QUEUE_SCHEMA>;
 export type Branch = InferOutput<typeof BRANCH_SCHEMA>;
 /** The watched branches by the ID of a merge request. */
 export type Deliveries = Record<string, Branch[]>;
+
+/** How fast the merge requests of the viewer got merged. */
+export type Flow = InferOutput<typeof FLOW_SCHEMA>;
+export type FlowSummary = Flow['current'];
+export type FlowDay = Flow['days'][number];
+export type FlowMergeRequest = Flow['slowest'][number];
