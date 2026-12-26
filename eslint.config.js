@@ -56,5 +56,12 @@ export default defineConfig(
     files: ['src/modules/root/**/*.{ts,tsx}'],
     rules: forbidImports(APP),
   },
+  {
+    // Playwright wants to see which fixtures a function takes, also when none.
+    files: ['e2e/**/*.ts'],
+    rules: {
+      'no-empty-pattern': ['error', { allowObjectPatternsAsParameters: true }],
+    },
+  },
   { files: ['*.config.{js,ts}'], languageOptions: { globals: globals.node } },
 );

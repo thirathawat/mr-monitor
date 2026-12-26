@@ -21,5 +21,5 @@
       "testUtils/*": ["./src/testUtils/*"]
     }
   },
-  "include": ["src", "*.config.ts"]
+  "include": ["src", "e2e", "*.config.ts"]
 }
