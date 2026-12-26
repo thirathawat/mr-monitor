@@ -26,7 +26,7 @@ func newTestHandler(t *testing.T) http.Handler {
 			t.Fatal(err)
 		}
 	}
-	return New(Config{WebDir: webDir})
+	return New(Config{Desk: &deskStub{}, WebDir: webDir})
 }
 
 func send(handler http.Handler, r *http.Request) *httptest.ResponseRecorder {
@@ -70,7 +70,7 @@ func TestServerDeliversTheClient(t *testing.T) {
 }
 
 func TestServerSaysWhenTheClientIsNotBuilt(t *testing.T) {
-	response := send(New(Config{WebDir: t.TempDir()}), newRequest(http.MethodGet, "/"))
+	response := send(New(Config{Desk: &deskStub{}, WebDir: t.TempDir()}), newRequest(http.MethodGet, "/"))
 
 	if response.Code != http.StatusServiceUnavailable || !strings.Contains(response.Body.String(), "npm run build") {
 		t.Errorf("GET / = %d %q, want 503 that names npm run build", response.Code, response.Body)

@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 // The server reads PORT too and has the same default.
-const serverPort = process.env.PORT ?? '8080';
+const serverPort = process.env.PORT || '8080';
 
 export default defineConfig({
   plugins: [react()],

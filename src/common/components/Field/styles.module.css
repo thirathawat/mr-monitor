@@ -1,0 +1,24 @@
+.field {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: var(--space-1);
+  max-width: 24rem;
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+.field input,
+.field select {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  /* iOS zooms into a field with smaller text. */
+  font-size: max(16px, var(--font-size-body));
+}
+.field input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}

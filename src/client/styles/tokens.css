@@ -7,9 +7,15 @@
   --color-text: light-dark(#17211e, #e7eeeb);
   --color-muted: light-dark(#55625d, #a3b1ac);
   --color-line: light-dark(#dbe2de, #303b37);
+  --color-control-border: light-dark(#75837d, #74847e);
   --color-accent: light-dark(#0f5f55, #6fd0bf);
+  --color-fix: light-dark(#a8321c, #ff9c85);
+  --color-respond: light-dark(#3350a8, #a5b8ff);
+  --color-merge: light-dark(#1f6f36, #82d696);
 
   --font-text: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-code: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-size-small: 0.8125rem;
   --font-size-body: 0.9375rem;
   --font-size-heading: 1.0625rem;
   --font-size-title: 1.5rem;
@@ -22,6 +28,7 @@
   --space-12: 48px;
 
   --radius-control: 6px;
+  --radius-panel: 10px;
   --control-height: 36px;
   --page-width: 68rem;
 

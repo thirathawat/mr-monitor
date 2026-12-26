@@ -12,6 +12,8 @@ import (
 var (
 	// errNotFound tells that there is nothing at the address of a request.
 	errNotFound = errors.New("not found")
+	// errRequestInvalid tells that a request lacks something or cannot be read.
+	errRequestInvalid = errors.New("request is invalid")
 	// errCrossSite tells that another site sent a request that changes something.
 	errCrossSite = errors.New("request comes from another site")
 	// errForeignHost tells that a request names another machine than this one.
@@ -20,6 +22,8 @@ var (
 
 // Config is what a server works with.
 type Config struct {
+	Desk       desk
+	Deliveries deliveryReporter
 	// WebDir is the folder of the built client.
 	WebDir string
 }
@@ -35,6 +39,10 @@ func New(config Config) http.Handler {
 	unknown := handlerFunc(func(http.ResponseWriter, *http.Request) error { return errNotFound })
 	mux.Handle("/api", unknown)
 	mux.Handle("/api/", unknown)
+
+	addQueueRoutes(mux, config.Desk)
+	addMarkRoutes(mux, config.Desk)
+	addDeliveryRoute(mux, config.Deliveries)
 
 	protection := http.NewCrossOriginProtection()
 	protection.SetDenyHandler(handlerFunc(func(http.ResponseWriter, *http.Request) error { return errCrossSite }))

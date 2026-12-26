@@ -24,8 +24,8 @@ const forbidImports = (...patterns) => ({
 const forbidOtherModules = (module) => ({
   files: [`src/modules/${module}/**/*.{ts,tsx}`],
   rules: forbidImports(APP, {
-    regex: `^modules/(?!${module}/)`,
-    message: `The ${module} module must not import another module.`,
+    regex: `^modules/(?!(${module}|api)/)`,
+    message: `The ${module} module must not import a module other than api.`,
   }),
 });
 
@@ -44,7 +44,14 @@ export default defineConfig(
       curly: 'error',
     },
   },
-  forbidOtherModules('queue'),
+  {
+    files: ['src/common/**/*.{ts,tsx}'],
+    rules: forbidImports({
+      regex: '^(client|modules)/',
+      message: 'Shared code must not import the app or a module.',
+    }),
+  },
+  ...['api', 'queue'].map(forbidOtherModules),
   {
     files: ['src/modules/root/**/*.{ts,tsx}'],
     rules: forbidImports(APP),

@@ -1,0 +1,36 @@
+{
+  "roles": [
+    "AUTHOR",
+    "REVIEWER",
+    "FOLLOWER"
+  ],
+  "states": [
+    "OPEN",
+    "MERGED",
+    "CLOSED"
+  ],
+  "steps": [
+    "RESOLVE_CONFLICTS",
+    "REBASE",
+    "FIX_PIPELINE",
+    "ADDRESS_CHANGES",
+    "REPLY",
+    "REVIEW",
+    "READ_REPLY",
+    "MERGE",
+    "FIND_BLOCKER",
+    "FINISH_DRAFT",
+    "AWAIT_PIPELINE",
+    "AWAIT_APPROVAL",
+    "AWAIT_REPLY",
+    "AWAIT_CHECK",
+    "AWAIT_AUTHOR",
+    "AWAIT_OTHERS"
+  ],
+  "branchStates": [
+    "CURRENT",
+    "OUTDATED",
+    "MISSING",
+    "UNKNOWN"
+  ]
+}

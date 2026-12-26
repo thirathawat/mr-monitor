@@ -1,0 +1,21 @@
+{
+  "mergeRequests": [
+    {
+      "id": "42",
+      "branches": [
+        {
+          "name": "beta",
+          "state": "CURRENT"
+        },
+        {
+          "name": "dev",
+          "state": "OUTDATED"
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "branches": []
+    }
+  ]
+}

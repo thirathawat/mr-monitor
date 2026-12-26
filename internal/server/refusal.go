@@ -6,6 +6,9 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+
+	"github.com/thirathawat/mr-monitor/internal/gitlab"
+	"github.com/thirathawat/mr-monitor/internal/review"
 )
 
 // handlerFunc answers a request, or returns why it is refused before it wrote
@@ -28,6 +31,13 @@ var refusals = []struct {
 	{errCrossSite, http.StatusForbidden, "CROSS_SITE"},
 	{errForeignHost, http.StatusForbidden, "FOREIGN_HOST"},
 	{errNotFound, http.StatusNotFound, "NOT_FOUND"},
+	{errRequestInvalid, http.StatusBadRequest, "REQUEST_INVALID"},
+	{review.ErrLinkInvalid, http.StatusUnprocessableEntity, "LINK_INVALID"},
+	{review.ErrNotFound, http.StatusNotFound, "MERGE_REQUEST_NOT_FOUND"},
+	{gitlab.ErrTokenRejected, http.StatusBadGateway, "GITLAB_TOKEN_REJECTED"},
+	{gitlab.ErrAccessDenied, http.StatusBadGateway, "GITLAB_ACCESS_DENIED"},
+	{gitlab.ErrUnavailable, http.StatusBadGateway, "GITLAB_UNAVAILABLE"},
+	{gitlab.ErrQueryRefused, http.StatusBadGateway, "GITLAB_QUERY_REFUSED"},
 }
 
 type refusalJSON struct {
@@ -38,9 +48,14 @@ type refusalErrorJSON struct {
 	Code string `json:"code"`
 }
 
-// writeRefusal answers with the code of err.
+// writeRefusal answers with the code of err. The log, not the response, says what
+// GitLab or the server itself has to do with it.
 func writeRefusal(w http.ResponseWriter, r *http.Request, err error) {
 	status, code := explain(err)
+	// Without its client, a request fails because the page was left.
+	if status >= http.StatusInternalServerError && r.Context().Err() == nil {
+		slog.ErrorContext(r.Context(), "request failed", "method", r.Method, "path", r.URL.Path, "error", err)
+	}
 	if err := writeJSON(w, status, refusalJSON{Error: refusalErrorJSON{Code: code}}); err != nil {
 		slog.ErrorContext(r.Context(), "write refusal", "error", err)
 	}

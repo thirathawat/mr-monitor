@@ -1,0 +1,18 @@
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2) var(--space-3);
+}
+.done,
+.problem,
+.notice {
+  flex-basis: 100%;
+}
+/* Above the field, because what is below can be out of view. */
+.done {
+  min-height: 1lh;
+}
+.problem {
+  color: var(--color-fix);
+}

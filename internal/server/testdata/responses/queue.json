@@ -1,0 +1,64 @@
+{
+  "yours": [
+    {
+      "id": "42",
+      "project": "shop/api",
+      "reference": "shop/api!7",
+      "title": "Add export",
+      "url": "https://git.example.com/shop/api/-/merge_requests/7",
+      "author": "ton",
+      "role": "REVIEWER",
+      "step": "REVIEW",
+      "createdAt": "2026-03-01T09:00:00Z",
+      "state": "OPEN",
+      "revision": "r42",
+      "headSha": "abc42",
+      "isSnoozed": false,
+      "isSelfReviewed": false,
+      "isFollowed": false,
+      "stackedOn": null
+    }
+  ],
+  "waiting": [
+    {
+      "id": "43",
+      "project": "shop/web",
+      "reference": "shop/web!8",
+      "title": "Cache lookups",
+      "url": "https://git.example.com/shop/web/-/merge_requests/8",
+      "author": "mint",
+      "role": "AUTHOR",
+      "step": "AWAIT_PIPELINE",
+      "createdAt": "2026-03-02T09:00:00Z",
+      "state": "OPEN",
+      "revision": "r43",
+      "headSha": "abc43",
+      "isSnoozed": false,
+      "isSelfReviewed": true,
+      "isFollowed": false,
+      "stackedOn": "!7"
+    }
+  ],
+  "drafts": [],
+  "snoozed": [],
+  "finished": [
+    {
+      "id": "44",
+      "project": "shop/web",
+      "reference": "shop/web!9",
+      "title": "Try maps",
+      "url": "https://git.example.com/shop/web/-/merge_requests/9",
+      "author": "fah",
+      "role": "FOLLOWER",
+      "step": "AWAIT_OTHERS",
+      "createdAt": "2026-03-03T09:00:00Z",
+      "state": "MERGED",
+      "revision": "r44",
+      "headSha": "abc44",
+      "isSnoozed": false,
+      "isSelfReviewed": false,
+      "isFollowed": true,
+      "stackedOn": null
+    }
+  ]
+}
