@@ -36,8 +36,8 @@ body:
   - type: input
     id: environment
     attributes:
-      label: Commit of MR Monitor, system and browser
-      placeholder: 1a2b3c4, macOS, Firefox
+      label: Release or commit of MR Monitor, system and browser
+      placeholder: v0.1.0, macOS, Firefox
   - type: textarea
     id: evidence
     attributes:
